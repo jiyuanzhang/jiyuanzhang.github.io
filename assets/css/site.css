@@ -655,6 +655,123 @@ footer.fixed-bottom .container {
   }
 }
 
+/* Language toggle */
+
+.i18n-zh {
+  display: none;
+}
+
+html[data-lang="zh"] .i18n-en {
+  display: none;
+}
+
+html[data-lang="zh"] span.i18n-zh {
+  display: inline;
+}
+
+html[data-lang="zh"] div.i18n-zh {
+  display: block;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin: 0 0.35rem;
+  font-family: "Source Sans 3", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.lang-toggle .lang-opt {
+  background: none;
+  border: 0;
+  padding: 0.35rem 0.2rem;
+  color: var(--global-text-color-light);
+  cursor: pointer;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.lang-toggle .lang-opt[aria-pressed="true"] {
+  color: var(--global-theme-color);
+}
+
+.lang-toggle .lang-slash {
+  color: var(--global-divider-color);
+  user-select: none;
+}
+
+.navbar-end {
+  display: none;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.lang-slot-menu {
+  display: flex;
+  align-items: center;
+}
+
+html[data-lang="zh"] body {
+  font-family: "Newsreader", "Iowan Old Style", Palatino, "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "WenQuanYi Micro Hei", serif;
+}
+
+html[data-lang="zh"] .navbar,
+html[data-lang="zh"] .lang-toggle,
+html[data-lang="zh"] footer,
+html[data-lang="zh"] .post-meta,
+html[data-lang="zh"] .post-tags,
+html[data-lang="zh"] .where,
+html[data-lang="zh"] .publications .links,
+html[data-lang="zh"] .btn,
+html[data-lang="zh"] button {
+  font-family: "Source Sans 3", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+}
+
+html[data-lang="zh"] .hand,
+html[data-lang="zh"] .kicker,
+html[data-lang="zh"] .news-date,
+html[data-lang="zh"] .when,
+html[data-lang="zh"] .note-list .when {
+  font-family: "Newsreader", "Songti SC", "Noto Serif SC", "Source Han Serif SC", "WenQuanYi Micro Hei", serif;
+  font-size: 1.05rem;
+  transform: none;
+}
+
+html[data-lang="zh"] .kicker {
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+}
+
+html[data-lang="zh"] .hero-name,
+html[data-lang="zh"] .hero-name .given {
+  font-family: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", "WenQuanYi Micro Hei", serif;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 575.98px) {
+  .navbar-end {
+    display: flex;
+    margin-left: auto;
+  }
+
+  .navbar .navbar-toggler-main {
+    margin-left: 0;
+  }
+
+  .lang-slot-menu {
+    display: none;
+  }
+
+  .navbar-end .lang-toggle {
+    margin-right: 0.15rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .name-squiggle path {
     animation: none;

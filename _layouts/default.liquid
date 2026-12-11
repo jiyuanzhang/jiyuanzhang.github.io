@@ -19,6 +19,14 @@
 <html {{ html_attributes }}>
   <!-- Head -->
   <head>
+    <script>
+      try {
+        if (localStorage.getItem('site-lang') === 'zh') {
+          document.documentElement.setAttribute('data-lang', 'zh');
+          document.documentElement.lang = 'zh-CN';
+        }
+      } catch (e) {}
+    </script>
     {% if page.redirect %}
       {% if page.redirect == true %}
         {% assign redirect = site.baseurl | append: '/' %}
@@ -85,6 +93,7 @@
     {% include footer.liquid %}
 
     <!-- JavaScripts -->
+    <script src="{{ '/assets/js/i18n.js' | relative_url | bust_file_cache }}"></script>
     {% include scripts.liquid %}
   </body>
 </html>

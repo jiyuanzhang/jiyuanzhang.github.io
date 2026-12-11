@@ -44,9 +44,14 @@ pagination:
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
     <li>
-      <h3><a class="post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-      <p>{{ post.description }}</p>
-      <p class="post-meta">{{ read_time }} min read &nbsp;&middot;&nbsp; {{ post.date | date: "%B %d, %Y" }}</p>
+      <h3><a class="post-title" href="{{ post.url | relative_url }}">{% include t.liquid text=post.title %}</a></h3>
+      <p>{% include t.liquid text=post.description %}</p>
+      <p class="post-meta">
+        <span class="i18n-en" lang="en">{{ read_time }} min read</span><span class="i18n-zh" lang="zh">约 {{ read_time }} 分钟阅读</span>
+        &nbsp;&middot;&nbsp;
+        <span class="i18n-en" lang="en">{{ post.date | date: "%B %d, %Y" }}</span>
+        <span class="i18n-zh" lang="zh">{{ post.date | date: "%Y年%-m月%-d日" }}</span>
+      </p>
       <p class="post-tags">
         <a href="{{ year | prepend: '/blog/' | relative_url }}"><i class="fa-solid fa-calendar fa-sm"></i> {{ year }}</a>
         {% if tags != "" %}

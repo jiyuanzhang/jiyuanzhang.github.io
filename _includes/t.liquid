@@ -1,0 +1,14 @@
+{%- comment -%}
+  English source text, with a Simplified Chinese twin when `_data/zh.yml` has that exact string.
+  Untranslated strings (paper titles, author names, venue names) render once, in English.
+{%- endcomment -%}
+{%- assign source = include.text | strip -%}
+{%- assign translated = null -%}
+{%- if site.data.zh and site.data.zh.strings -%}
+  {%- assign translated = site.data.zh.strings[source] -%}
+{%- endif -%}
+{%- if translated and translated != '' -%}
+  <span class="i18n-en" lang="en">{{ source }}</span><span class="i18n-zh" lang="zh">{{ translated }}</span>
+{%- else -%}
+  {{- source -}}
+{%- endif -%}

@@ -1,0 +1,49 @@
+# Simplified Chinese for strings that already appear on the site.
+# Paper titles, venue names, and author names are intentionally absent.
+strings:
+  About: 关于
+  Blog: 博客
+  Publications: 论文
+  CV: 简历
+  News: 近况
+  "Selected publications": 精选论文
+  Experience: 经历
+  Education: 教育
+  Interests: 研究兴趣
+  "Contact Information": 联系方式
+  "Professional Summary": 简介
+  Name: 姓名
+  "Professional Title": 职称
+  Email: 邮箱
+  Location: 所在地
+  Website: 网站
+  "Multimodal and omni-modal language models": 多模态与全模态大语言模型
+  "Researcher, TikTok · Sydney, Australia": 研究员，TikTok · 澳大利亚悉尼
+  "Notes on multimodal and omni-modal language models.": 关于多模态与全模态语言模型的笔记。
+  "Papers in reverse chronological order.": 论文按时间倒序排列。
+  "Curriculum vitae of Jiyuan Zhang, researcher at TikTok in Sydney.": 张继元的简历，TikTok 悉尼研究员。
+  "Jiyuan Zhang": 张继元
+  Researcher: 研究员
+  "Researcher, Foundation Model Team": 研究员，基础模型团队
+  "ByteDance AI Lab": 字节跳动 AI Lab
+  "Sydney, Australia": 澳大利亚悉尼
+  "Shanghai, China": 中国上海
+  "M.S.": 硕士
+  "Institute of Automation, Chinese Academy of Sciences": 中国科学院自动化研究所
+  "Multimodal and omni-modal large language models for video understanding.": 面向视频理解的多模态与全模态大语言模型。
+  "Core multimodal capabilities at TikTok scale: multilingual OCR, dense video captioning, and general-purpose and omni-modal foundation models.": 支撑 TikTok 规模内容理解的核心多模态能力：多语言 OCR、密集视频描述，以及通用与全模态基础模型。
+  "Training lifecycle from large-scale pre-training to post-training and alignment.": 从大规模预训练到后训练与对齐的完整训练流程。
+  "OmniSparse accepted to AAAI 2026.": OmniSparse 被 AAAI 2026 接收。
+  "ACT as Human at NeurIPS 2025.": ACT as Human 发表于 NeurIPS 2025。
+  "The Session Should Not Be the Product": 会话本身不该是产品
+  "A reading of the public dsh-superagent prototype, and what its split between routing and execution suggests for training multimodal agents.": 阅读公开的 dsh-superagent 原型，以及它将路由与执行分开这一点，对训练多模态智能体的启示。
+  "2024 - present": 2024 — 至今
+  "Multimodal large language models": 多模态大语言模型
+  "long-video understanding": 长视频理解
+  "Efficient architectures": 高效架构
+  "sparse and efficient attention for long-context MLLMs": 面向长上下文多模态大语言模型的稀疏与高效注意力
+  "Agentic systems": 智能体系统
+  "multimodal agents and multi-agent collaboration": 多模态智能体与多智能体协作
+  "Evaluation and alignment of foundation models": 基础模型的评测与对齐
+  "reliable benchmarking and hallucination analysis for MLLMs": 可靠的基准测试，以及多模态大语言模型的幻觉分析
+  "Researcher on the Foundation Model Team at TikTok, Sydney (2024–present), developing multimodal and omni-modal large language models for video understanding. M.S., Institute of Automation, Chinese Academy of Sciences (CASIA), 2020. ByteDance AI Lab, Shanghai, 2020–2024.": TikTok 悉尼基础模型团队研究员（2024 年至今），从事面向视频理解的多模态与全模态大语言模型研究。2020 年获中国科学院自动化研究所（CASIA）硕士学位。2020–2024 年就职于上海字节跳动 AI Lab。

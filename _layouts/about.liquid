@@ -1,0 +1,157 @@
+---
+layout: default
+---
+<article class="home">
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="kicker hand">Multimodal and omni-modal language models</p>
+      <h1 class="hero-name">
+        {% if site.title == 'blank' %}
+          <span class="given">{{ site.first_name }}</span>
+          {% if site.middle_name %}{{ site.middle_name }}{% endif %}
+          {{ site.last_name }}
+        {% else %}
+          {{ site.title }}
+        {% endif %}
+        <svg class="name-squiggle" viewBox="0 0 440 24" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M6 16 C 48 6, 92 22, 142 12 S 228 5, 286 14 S 362 22, 434 11" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+        </svg>
+      </h1>
+      {% if page.subtitle %}
+        <p class="role">{{ page.subtitle }}</p>
+      {% endif %}
+      {% if page.social %}
+        <div class="hero-social contact-icons">{% social_links %}</div>
+        {% if site.contact_note and site.contact_note != '' %}
+          <p class="contact-note">{{ site.contact_note }}</p>
+        {% endif %}
+      {% endif %}
+    </div>
+
+    {% if page.profile.image %}
+      <div class="hero-portrait">
+        {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+        {% capture portrait_alt %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+        {%
+          include figure.liquid
+          loading="eager"
+          path=profile_image_path
+          class="hero-photo"
+          sizes="(min-width: 700px) 220px, 132px"
+          alt=portrait_alt
+          cache_bust=true
+        %}
+      </div>
+    {% endif %}
+  </header>
+
+  <div class="bio">{{ content }}</div>
+
+  {% if page.announcements.enabled %}
+    <section class="home-section" id="news" aria-labelledby="news-heading">
+      <h2 id="news-heading">News</h2>
+      {% include news.liquid limit=true %}
+    </section>
+  {% endif %}
+
+  {% if page.selected_papers %}
+    <section class="home-section" id="selected-publications" aria-labelledby="papers-heading">
+      <h2 id="papers-heading">
+        <a href="{{ '/publications/' | relative_url }}">Selected publications</a>
+      </h2>
+      {% include selected_papers.liquid %}
+    </section>
+  {% endif %}
+
+  {% assign cv = site.data.cv.cv %}
+  {% if cv.sections.Experience %}
+    <section class="home-section" id="experience" aria-labelledby="experience-heading">
+      <h2 id="experience-heading">
+        <a href="{{ '/cv/' | relative_url }}">Experience</a>
+      </h2>
+      <ol class="timeline">
+        {% for job in cv.sections.Experience %}
+          <li class="timeline-item">
+            <span class="plate" aria-hidden="true">{%- include org_mark.liquid org=job.company -%}</span>
+            <div class="timeline-body">
+              <p class="when hand">{{ job.start_date }} — {{ job.end_date }}</p>
+              <h3>
+                {{ job.position }}
+                {% if job.company %}
+                  <span class="org">· {{ job.company }}</span>
+                {% endif %}
+              </h3>
+              {% if job.location %}
+                <p class="where">{{ job.location }}</p>
+              {% endif %}
+              {% if job.summary %}
+                <p>{{ job.summary }}</p>
+              {% endif %}
+              {% if job.highlights %}
+                <ul>
+                  {% for item in job.highlights %}
+                    <li>{{ item }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if cv.sections.Education %}
+    <section class="home-section" id="education" aria-labelledby="education-heading">
+      <h2 id="education-heading">
+        <a href="{{ '/cv/' | relative_url }}">Education</a>
+      </h2>
+      <ol class="timeline">
+        {% for school in cv.sections.Education %}
+          <li class="timeline-item">
+            <span class="plate" aria-hidden="true">{%- include org_mark.liquid org=school.institution -%}</span>
+            <div class="timeline-body">
+              <p class="when hand">{{ school.start_date }} — {{ school.end_date }}</p>
+              <h3>
+                {{ school.studyType }}
+                {% if school.institution %}
+                  <span class="org">· {{ school.institution }}</span>
+                {% endif %}
+              </h3>
+              {% if school.location %}
+                <p class="where">{{ school.location }}</p>
+              {% endif %}
+            </div>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+
+  {% if site.posts.size > 0 %}
+    <section class="home-section" id="writing" aria-labelledby="writing-heading">
+      <h2 id="writing-heading">
+        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+      </h2>
+      <ul class="note-list">
+        {% for post in site.posts limit: 3 %}
+          <li>
+            <a class="note-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            {% if post.description %}
+              <p class="note-dek">{{ post.description }}</p>
+            {% endif %}
+            <p class="when hand">{{ post.date | date: '%b %d, %Y' }}</p>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if site.newsletter.enabled and site.footer_fixed %}
+    {% if site.plugins contains 'al_newsletter' %}
+      {% include plugins/al_newsletter_form_center_margin.liquid %}
+    {% else %}
+      {% include newsletter.liquid center=true %}
+    {% endif %}
+  {% endif %}
+</article>

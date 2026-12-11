@@ -1,0 +1,19 @@
+{% comment %}
+  Two-letter plate from an organization name already in the site data.
+  Typographic stand-in until a real logo file is added. Not an official mark.
+{% endcomment %}
+{%- assign mark = '' -%}
+{%- assign org_words = include.org | replace: ',', '' | replace: '.', '' | split: ' ' -%}
+{%- for word in org_words -%}
+  {%- assign lower = word | downcase -%}
+  {%- unless lower == 'of' or lower == 'the' or lower == 'and' or lower == 'for' or lower == '' -%}
+    {%- assign initial = word | slice: 0, 1 -%}
+    {%- assign mark = mark | append: initial -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- assign mark = mark | slice: 0, 2 -%}
+{%- if mark == blank or mark.size < 2 -%}
+  {{- include.org | slice: 0, 2 -}}
+{%- else -%}
+  {{- mark -}}
+{%- endif -%}

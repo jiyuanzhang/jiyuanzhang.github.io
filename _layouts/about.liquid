@@ -4,12 +4,13 @@ layout: default
 <article class="home">
   <header class="hero">
     <div class="hero-copy">
-      <p class="kicker hand">Multimodal and omni-modal language models</p>
+      <p class="kicker hand">{% include t.liquid text="Multimodal and omni-modal language models" %}</p>
       <h1 class="hero-name">
         {% if site.title == 'blank' %}
-          <span class="given">{{ site.first_name }}</span>
-          {% if site.middle_name %}{{ site.middle_name }}{% endif %}
-          {{ site.last_name }}
+          <span class="i18n-en" lang="en"
+            ><span class="given">{{ site.first_name }}</span> {{ site.last_name -}}
+          </span>
+          <span class="i18n-zh" lang="zh">张继元</span>
         {% else %}
           {{ site.title }}
         {% endif %}
@@ -18,7 +19,7 @@ layout: default
         </svg>
       </h1>
       {% if page.subtitle %}
-        <p class="role">{{ page.subtitle }}</p>
+        <p class="role">{% include t.liquid text=page.subtitle %}</p>
       {% endif %}
       {% if page.social %}
         <div class="hero-social contact-icons">{% social_links %}</div>
@@ -49,7 +50,7 @@ layout: default
 
   {% if page.announcements.enabled %}
     <section class="home-section" id="news" aria-labelledby="news-heading">
-      <h2 id="news-heading">News</h2>
+      <h2 id="news-heading">{% include t.liquid text="News" %}</h2>
       {% include news.liquid limit=true %}
     </section>
   {% endif %}
@@ -57,7 +58,7 @@ layout: default
   {% if page.selected_papers %}
     <section class="home-section" id="selected-publications" aria-labelledby="papers-heading">
       <h2 id="papers-heading">
-        <a href="{{ '/publications/' | relative_url }}">Selected publications</a>
+        <a href="{{ '/publications/' | relative_url }}">{% include t.liquid text="Selected publications" %}</a>
       </h2>
       {% include selected_papers.liquid %}
     </section>
@@ -67,30 +68,35 @@ layout: default
   {% if cv.sections.Experience %}
     <section class="home-section" id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading">
-        <a href="{{ '/cv/' | relative_url }}">Experience</a>
+        <a href="{{ '/cv/' | relative_url }}">{% include t.liquid text="Experience" %}</a>
       </h2>
       <ol class="timeline">
         {% for job in cv.sections.Experience %}
           <li class="timeline-item">
             <span class="plate" aria-hidden="true">{%- include org_mark.liquid org=job.company -%}</span>
             <div class="timeline-body">
-              <p class="when hand">{{ job.start_date }} — {{ job.end_date }}</p>
+              <p class="when hand">
+                <span class="i18n-en" lang="en">{{ job.start_date }} — {{ job.end_date }}</span>
+                <span class="i18n-zh" lang="zh">
+                  {{- job.start_date }} — {% if job.end_date == 'present' %}至今{% else %}{{ job.end_date }}{% endif -%}
+                </span>
+              </p>
               <h3>
-                {{ job.position }}
+                {% include t.liquid text=job.position %}
                 {% if job.company %}
-                  <span class="org">· {{ job.company }}</span>
+                  <span class="org">· {% include t.liquid text=job.company %}</span>
                 {% endif %}
               </h3>
               {% if job.location %}
-                <p class="where">{{ job.location }}</p>
+                <p class="where">{% include t.liquid text=job.location %}</p>
               {% endif %}
               {% if job.summary %}
-                <p>{{ job.summary }}</p>
+                <p>{% include t.liquid text=job.summary %}</p>
               {% endif %}
               {% if job.highlights %}
                 <ul>
                   {% for item in job.highlights %}
-                    <li>{{ item }}</li>
+                    <li>{% include t.liquid text=item %}</li>
                   {% endfor %}
                 </ul>
               {% endif %}
@@ -104,18 +110,21 @@ layout: default
   {% if cv.sections.Education %}
     <section class="home-section" id="education" aria-labelledby="education-heading">
       <h2 id="education-heading">
-        <a href="{{ '/cv/' | relative_url }}">Education</a>
+        <a href="{{ '/cv/' | relative_url }}">{% include t.liquid text="Education" %}</a>
       </h2>
       <ol class="timeline">
         {% for school in cv.sections.Education %}
           <li class="timeline-item">
             <span class="plate" aria-hidden="true">{%- include org_mark.liquid org=school.institution -%}</span>
             <div class="timeline-body">
-              <p class="when hand">{{ school.start_date }} — {{ school.end_date }}</p>
+              <p class="when hand">
+                <span class="i18n-en" lang="en">{{ school.start_date }} — {{ school.end_date }}</span>
+                <span class="i18n-zh" lang="zh">{{ school.start_date }} — {{ school.end_date }}</span>
+              </p>
               <h3>
-                {{ school.studyType }}
+                {% include t.liquid text=school.studyType %}
                 {% if school.institution %}
-                  <span class="org">· {{ school.institution }}</span>
+                  <span class="org">· {% include t.liquid text=school.institution %}</span>
                 {% endif %}
               </h3>
               {% if school.location %}
@@ -131,16 +140,19 @@ layout: default
   {% if site.posts.size > 0 %}
     <section class="home-section" id="writing" aria-labelledby="writing-heading">
       <h2 id="writing-heading">
-        <a href="{{ '/blog/' | relative_url }}">Blog</a>
+        <a href="{{ '/blog/' | relative_url }}">{% include t.liquid text="Blog" %}</a>
       </h2>
       <ul class="note-list">
         {% for post in site.posts limit: 3 %}
           <li>
-            <a class="note-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            <a class="note-title" href="{{ post.url | relative_url }}">{% include t.liquid text=post.title %}</a>
             {% if post.description %}
-              <p class="note-dek">{{ post.description }}</p>
+              <p class="note-dek">{% include t.liquid text=post.description %}</p>
             {% endif %}
-            <p class="when hand">{{ post.date | date: '%b %d, %Y' }}</p>
+            <p class="when hand">
+              <span class="i18n-en" lang="en">{{ post.date | date: '%b %d, %Y' }}</span>
+              <span class="i18n-zh" lang="zh">{{ post.date | date: '%Y年%-m月%-d日' }}</span>
+            </p>
           </li>
         {% endfor %}
       </ul>

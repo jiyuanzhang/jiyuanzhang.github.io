@@ -13,7 +13,7 @@
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
-      {{ page.title }}
+      {% include t.liquid text=page.title %}
       {% if page.cv_pdf %}
         <a
           {% if page.cv_pdf contains '://' %}
@@ -30,7 +30,7 @@
       {% endif %}
     </h1>
     {% if page.description %}
-      <p class="post-description">{{ page.description }}</p>
+      <p class="post-description">{% include t.liquid text=page.description %}</p>
     {% endif %}
   </header>
 
@@ -60,24 +60,30 @@
         <!-- Header/Contact Information -->
         {% if cv.name or cv.label or cv.location or cv.email or cv.phone or cv.website %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Contact Information</h3>
+            <h3 class="card-title font-weight-medium">{% include t.liquid text="Contact Information" %}</h3>
             <table class="table table-cv table-sm table-borderless">
               {% if cv.name %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Name</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.name }}</td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Name" %}</b>
+                  </td>
+                  <td class="p-1 pl-2 font-weight-light">{% include t.liquid text=cv.name %}</td>
                 </tr>
               {% endif %}
               {% if cv.label %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Professional Title</b></td>
-                  <td class="p-1 pl-2 font-weight-light">{{ cv.label }}</td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Professional Title" %}</b>
+                  </td>
+                  <td class="p-1 pl-2 font-weight-light">{% include t.liquid text=cv.label %}</td>
                 </tr>
               {% endif %}
               {% assign contact_email = cv.email | default: site.data.socials.email %}
               {% if contact_email %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Email</b></td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Email" %}</b>
+                  </td>
                   <td class="p-1 pl-2 font-weight-light">
                     <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>
                   </td>
@@ -91,18 +97,21 @@
               {% endif %}
               {% if cv.address %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Location</b></td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Location" %}</b>
+                  </td>
                   <td class="p-1 pl-2 font-weight-light">
                     {% if cv.address.street %}{{ cv.address.street }}, {% endif %}
-                    {% if cv.address.city %}{{ cv.address.city }}, {% endif %}
-                    {% if cv.address.region %}{{ cv.address.region }} {% endif %}
-                    {% if cv.address.postalCode %}{{ cv.address.postalCode }}{% endif %}
+                    {% capture place %}{{ cv.address.city }}, {{ cv.address.region }}{% endcapture %}
+                    {% include t.liquid text=place %}
                   </td>
                 </tr>
               {% endif %}
               {% if cv.website %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Website</b></td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Website" %}</b>
+                  </td>
                   <td class="p-1 pl-2 font-weight-light">
                     <a href="{{ cv.website }}" target="_blank">{{ cv.website }}</a>
                   </td>
@@ -115,8 +124,11 @@
         <!-- Summary -->
         {% if cv.summary %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Professional Summary</h3>
-            <p>{{ cv.summary | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+            <h3 class="card-title font-weight-medium">{% include t.liquid text="Professional Summary" %}</h3>
+            <p>
+              {% assign summary_text = cv.summary | strip -%}
+              {%- include t.liquid text=summary_text %}
+            </p>
           </div>
         {% endif %}
 
@@ -129,7 +141,7 @@
         {% if combined_experience.size > 0 %}
           <a class="anchor" id="experience"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Experience</h3>
+            <h3 class="card-title font-weight-medium">{% include t.liquid text="Experience" %}</h3>
             <div>
               {% assign entries = combined_experience %}
               {% include cv/experience.liquid %}
@@ -149,7 +161,7 @@
 
           <a class="anchor" id="{{ section_title | slugify }}"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">{{ section_title }}</h3>
+            <h3 class="card-title font-weight-medium">{% include t.liquid text=section_title %}</h3>
             <div>
               {% if section_title == 'Education' %}
                 {% assign entries = section_entries | al_cv_sort_by_date %}
@@ -202,7 +214,7 @@
         <!-- Contact Information -->
         {% if site.data.resume.basics %}
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Contact Information</h3>
+            <h3 class="card-title font-weight-medium">{% include t.liquid text="Contact Information" %}</h3>
             {% assign basics = site.data.resume.basics %}
             <table class="table table-cv table-sm table-borderless">
               {% if basics.name %}
@@ -219,7 +231,9 @@
               {% endif %}
               {% if basics.email %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Email</b></td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Email" %}</b>
+                  </td>
                   <td class="p-1 pl-2 font-weight-light">{{ basics.email }}</td>
                 </tr>
               {% endif %}
@@ -231,7 +245,9 @@
               {% endif %}
               {% if basics.location %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Location</b></td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Location" %}</b>
+                  </td>
                   <td class="p-1 pl-2 font-weight-light">
                     {% if basics.location.address %}{{ basics.location.address }}, {% endif %}
                     {% if basics.location.city %}{{ basics.location.city }}, {% endif %}
@@ -242,7 +258,9 @@
               {% endif %}
               {% if basics.url %}
                 <tr>
-                  <td class="p-1 pr-2 font-weight-bold"><b>Website</b></td>
+                  <td class="p-1 pr-2 font-weight-bold">
+                    <b>{% include t.liquid text="Website" %}</b>
+                  </td>
                   <td class="p-1 pl-2 font-weight-light">
                     <a href="{{ basics.url }}" target="_blank">{{ basics.url }}</a>
                   </td>
@@ -268,7 +286,7 @@
         {% if combined_experience.size > 0 %}
           <a class="anchor" id="experience"></a>
           <div class="card mt-3 p-3">
-            <h3 class="card-title font-weight-medium">Experience</h3>
+            <h3 class="card-title font-weight-medium">{% include t.liquid text="Experience" %}</h3>
             <div>
               {% assign entries = combined_experience %}
               {% include cv/experience.liquid %}

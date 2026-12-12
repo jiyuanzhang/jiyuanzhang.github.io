@@ -16,12 +16,16 @@
         {% endif %}
         {% for item in news limit: news_limit %}
           <tr>
-            <th scope="row" class="news-date">{{ item.date | date: '%b %d, %Y' }}</th>
+            <th scope="row" class="news-date">
+              <span class="i18n-en" lang="en">{{ item.date | date: '%b %d, %Y' }}</span>
+              <span class="i18n-zh" lang="zh">{{ item.date | date: '%Y年%-m月%-d日' }}</span>
+            </th>
             <td>
               {% if item.inline %}
-                {{ item.content | remove: '<p>' | remove: '</p>' | emojify }}
+                {% assign news_text = item.content | remove: '<p>' | remove: '</p>' | strip %}
+                {% include t.liquid text=news_text %}
               {% else %}
-                <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                <a class="news-title" href="{{ item.url | relative_url }}">{% include t.liquid text=item.title %}</a>
               {% endif %}
             </td>
           </tr>

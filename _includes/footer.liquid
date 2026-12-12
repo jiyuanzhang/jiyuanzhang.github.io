@@ -1,0 +1,31 @@
+{% capture footer_en %}
+  &copy; Copyright {{ site.time | date: '%Y' }}
+  {{ site.first_name }}
+  {{ site.middle_name }}
+  {{ site.last_name }}. {{ site.footer_text }}
+{% endcapture %}
+{% capture footer_zh %}
+  &copy; {{ site.time | date: '%Y' }} 张继元。使用 <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> 与 <a href="https://github.com/alshedivat/al-folio">al-folio</a> 搭建。
+{% endcapture %}
+
+{% if site.footer_fixed %}
+  <footer class="fixed-bottom" role="contentinfo">
+    <div class="container mt-0">
+      <span class="i18n-en" lang="en">{{ footer_en }}</span><span class="i18n-zh" lang="zh">{{ footer_zh }}</span>
+    </div>
+  </footer>
+{% else %}
+  <footer class="sticky-bottom mt-5" role="contentinfo">
+    {% if site.newsletter.enabled %}
+      {% if site.plugins contains 'al_newsletter' %}
+        {% include plugins/al_newsletter_form_center.liquid %}
+      {% else %}
+        {% include newsletter.liquid %}
+      {% endif %}
+    {% endif %}
+
+    <div class="container">
+      <span class="i18n-en" lang="en">{{ footer_en }}</span><span class="i18n-zh" lang="zh">{{ footer_zh }}</span>
+    </div>
+  </footer>
+{% endif %}

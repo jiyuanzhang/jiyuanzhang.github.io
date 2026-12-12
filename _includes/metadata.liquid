@@ -38,6 +38,14 @@
     {{ title }}
   {% endif %}
 </title>
+{% if page.url == '/' %}
+  <meta name="i18n-title-zh" content="张继元">
+{% elsif page.title and page.title != 'blank' and page.title != '' %}
+  {% assign page_title_zh = site.data.zh.strings[page.title] | default: page.title %}
+  <meta name="i18n-title-zh" content="{{ page_title_zh }} | 张继元">
+{% else %}
+  <meta name="i18n-title-zh" content="张继元">
+{% endif %}
 <meta name="author" content="{{ author_name }}">
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 {% if page.keywords or site.keywords %}
